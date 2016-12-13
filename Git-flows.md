@@ -7,7 +7,7 @@ Forks can be created in Bitbucket's user interface. Here are the steps to start 
 1. Create fork in Bitbucket UI
 2. Clone the forked repository: **git clone https://{USERNAME}@bitbucket.org/{USERNAME}/{PROJECT}.git .**
 3. Make sure the origin points to your own fork: **git remote -v**
-4. You must also add repo alias (called upstream) for the main repository: **git remote add upstream https://{USERNAME}@bitbucket.org/managementevents/{PROJECT}.git**
+4. You must also add repo alias (called upstream) for the main repository: **git remote add upstream https://{USERNAME}@bitbucket.org/react/{PROJECT}.git**
 5. Make sure you have both origin and upstream in place: **git remote -v**
 
 After this you can checkout branches either from origin (your fork) or from upstream (main line repository).
@@ -20,7 +20,7 @@ If you need to access to a colleagues repository you add that repo to your confi
 
 or use ssh
 
-git remote add {COLLEAGUE_NAME} git@bitbucket.org:{COLLEAGUE_NAME}/needseeker-marketing-platform.git
+git remote add {COLLEAGUE_NAME} git@bitbucket.org:{COLLEAGUE_NAME}/react.git
 
 #Using branches
 
@@ -40,12 +40,12 @@ Developer **MUST** create branch for each user story, bugfix or hotfix. Feature 
 
 2. **SHELL**: Sync your fork's (origin) develop with the upstream develop to get the newest codes. (*Note A*)
 
-        git checkout developement
-        git pull upstream developement
+        git checkout master
+        git pull upstream master
 
 3. **SHELL**: Create a feature branch (FB) to origin and publish it to upstream in order to be used by other developers. (*Note B*)
 
-        git checkout -b STORY-1234-small-description upstream/developement
+        git checkout -b STORY-1234-small-description upstream/master
         git push upstream STORY-1234-small-description
         git fetch upstream
 
@@ -86,7 +86,7 @@ The PR will be prefixed by [WIP] if you just want to have your own team's leader
 16. Another CR round. See steps 10-14. In case you have to resolve conflicts or CR fixes in this step, you can do the development in your fork's branch and push the changes directly to upstream without going through fork-upstream PR process again.
 
         git checkout STORY-1234-small-description
-        git pull upstream developement
+        git pull upstream master
         ... code ...
         git commit -am "CR-FIX ..."
         git push origin STORY-1234-small-description
@@ -107,15 +107,9 @@ The PR will be prefixed by [WIP] if you just want to have your own team's leader
 *Note A*: .git/config must contain something like:
 
 ```
-[remote "origin"]
-        url = https://LassiHeikkinen@bitbucket.org/LassiHeikkinen/skynet.git
-        fetch = +refs/heads/*:refs/remotes/origin/*
-[remote "upstream"]
-        url = https://LassiHeikkinen@bitbucket.org/managementevents/skynet.git
-        fetch = +refs/heads/*:refs/remotes/upstream/*
-[branch "development"]
+[branch "master"]
         remote = origin
-        merge = refs/heads/developement
+        merge = refs/heads/master
 ```
 
 *Note B*: If the branch already exists ask from other developers if someone is already implementing the same feature or if there's some other misunderstanding in branch naming
@@ -126,4 +120,4 @@ The PR will be prefixed by [WIP] if you just want to have your own team's leader
 
 *Note E*: Merging to development right away is sometimes forbidden when, for example, a release is near and we want to stabilize development. Before merging make sure this is not the case.
 
-*Note F*: Prefix the PR title by "(development) ". 
+*Note F*: Prefix the PR title by "(master) ". 
